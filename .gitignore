@@ -1,0 +1,11 @@
+.ssh/
+.jfrog/
+venv/
+app/venv/
+__pycache__/
+*.pyc
+*.pem
+*.key
+id_ed25519
+id_rsa
+.env
