@@ -1,0 +1,25 @@
+Пушим только после успешного скана, чтобы уязвимый образ не улетел в GHCR.
+
+Второй прогон быстрее, потому что Docker-слои берутся из кэша buildx
+
+Фрагмент кэша:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: app/requirements-dev.txt
+
+docker:
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: app
+          push: false
+          load: true
+          build-args: APP_VERSION=${{ github.sha }}
+          tags: ghcr.io/moonz12345/pipeline-lab:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+
+
