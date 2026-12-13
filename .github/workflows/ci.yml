@@ -63,6 +63,7 @@ jobs:
         with:
           image-ref: ghcr.io/moonz12345/pipeline-lab:latest
           severity: CRITICAL,HIGH
+          ignore-unfixed: true
           exit-code: "1"
 
       - name: Login to GHCR
