@@ -12,9 +12,6 @@ def index():
     return jsonify(service="demo-app", version=APP_VERSION)
 
 
-#@app.get("/health")
-#def health():
-#    return jsonify(status="ok")
 @app.get("/health")
 def health():
-    return jsonify(status="broken"), 500
+    return jsonify(status="ok")
