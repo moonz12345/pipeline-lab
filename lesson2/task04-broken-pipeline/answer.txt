@@ -1,0 +1,5 @@
+Ошибка 1: у - run: ruff check app был лишний отступ, он оказался вложен в предыдущий шаг pip install, YAML невалиден, workflow вообще не запускался. Исправил: выровнял - run: ruff check app на уровень остальных шагов.
+
+Ошибка 2: имя образа DEMO-APP в env.IMAGE было в верхнем регистре, docker не принимает заглавные, сборка падала с repository name must be lowercase. Исправил: demo-app.
+
+Ошибка 3: шаг Push image шёл без логина в GHCR, пуш отвечал 403 Forbidden, failed to fetch anonymous token. Исправил: добавил шаг docker/login-action@v3 перед Push image.
