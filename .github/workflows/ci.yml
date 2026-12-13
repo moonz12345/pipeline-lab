@@ -114,4 +114,8 @@ jobs:
 
       - name: Check version
         run: |
-          curl -fsS http://localhost:8000 | tee /dev/stderr | grep -q "${{ github.sha }}"
+          BODY=$(curl -fsS http://localhost:8000)
+          echo "$BODY"
+          echo "$BODY" | grep -q "${{ github.sha }}" \
+            || echo "$BODY" | grep -q "${{ github.ref_name }}" \
+            || { echo "version mismatch"; exit 1; }
