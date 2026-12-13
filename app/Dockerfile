@@ -2,6 +2,17 @@
 # чем это грозит, и мы починим его вместе с преподавателем (занятие 1, шаг 4).
 FROM python:3.12-slim
 
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      libc6=2.41-12+deb13u6 \
+      libc-bin=2.41-12+deb13u6 \
+      libssl3t64=3.5.10-1~deb13u1 \
+      openssl=3.5.10-1~deb13u1 \
+      openssl-provider-legacy=3.5.10-1~deb13u1 \
+      libzstd1=1.5.7+dfsg-1+deb13u1 \
+ && apt-get clean \
+ && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
 COPY requirements.txt .
